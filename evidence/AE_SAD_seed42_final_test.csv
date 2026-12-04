@@ -1,0 +1,2 @@
+split,method,seed,transactions,actual_fraud,threshold,alerts,fraud_caught,false_alerts,fraud_missed,recall_pct,precision_pct,fpr_pct,alerts_per_1000,average_precision
+test,AE_SAD_lambda10,42,88581,3083,0.0096470439606815,27612,2362,25250,721,76.61368796626662,8.554251774590758,29.532854569697538,311.71470179835404,0.29762363373431766

@@ -1,0 +1,9 @@
+{
+  "source": "Stored expected_score_mse from the supplied demo CSV; not a new inference run",
+  "transactions": 1000,
+  "tp": 17,
+  "fp": 211,
+  "tn": 766,
+  "fn": 6,
+  "threshold": 0.0096470439606815
+}

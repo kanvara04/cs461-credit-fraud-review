@@ -1,0 +1,29 @@
+{
+  "checked_at": "2026-12-04T09:46:22.525134+07:00",
+  "python": "3.12.8",
+  "packages": {
+    "tensorflow": "2.21.0",
+    "scikit-learn": "1.6.1",
+    "numpy": "2.5.5",
+    "pandas": "3.0.6",
+    "joblib": "1.6.0"
+  },
+  "threshold": 0.0096470439606815,
+  "verification": {
+    "rows": 1000,
+    "score_matches": 1000,
+    "flag_matches": 1000,
+    "max_absolute_error": 6.70503329025518e-07,
+    "passed": true,
+    "rtol": 1e-05,
+    "atol": 1e-06
+  },
+  "signature": {
+    "inference.py": "934e5c64fec6974116185f5b4bddac67ce23f4233a942fb615d57f0db1a4f3e3",
+    "requirements.txt": "6b8c4bd79fb121ba35c1a33ab4d2ecefdcfa01c0933697d0ccfc14053109ad09",
+    "assets/AE_SAD_lambda10_seed42.keras": "2c7ac90b93da43bdf3ef7dd7995245f4c7d1c1efcb9da58b86bd95a8eeccf727",
+    "assets/preprocessing.joblib": "3ee01dcf789ce535893f347dd95cb387006d5b0b9fb176455fd89516800b15b6",
+    "assets/deployment_config.json": "b613bbc25e40ee058de11b3e74701a5bb80f1e13687933615939ff33e8e13600",
+    "assets/demo_transactions.csv": "6b96397d3c52510fd2c8cf4f2ce6d7c9712afc8e5cd1d6dc5dfce0e7b4c498ce"
+  }
+}

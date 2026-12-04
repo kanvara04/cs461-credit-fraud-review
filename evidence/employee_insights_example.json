@@ -1,0 +1,41 @@
+{
+  "provenance": "The unchanged 1,000-row demo and supplied reference scores, independently verified against actual frozen-model inference for every row. This script illustrates operational calculations, not an inference path.",
+  "rows": 1000,
+  "pending": 228,
+  "pendingAmount": 43729.360999999946,
+  "round": 20,
+  "remainingAfterRound": 208,
+  "roundAmount": 6681.3279999999995,
+  "roundAmountShare": 0.15278814616111147,
+  "clearMinutes": 342,
+  "roundMinutes": 30,
+  "medianAmount": 90,
+  "firstCase": {
+    "id": "3489512",
+    "scoreRatio": 62.918388511768356,
+    "amount": 226,
+    "amountMedianRatio": 2.511111111111111,
+    "range": {
+      "key": "200to1000",
+      "label": "200 ถึงต่ำกว่า 1,000",
+      "min": 200,
+      "max": 1000
+    }
+  },
+  "concentration": {
+    "label": "200 ถึงต่ำกว่า 1,000",
+    "pending": 57,
+    "pendingAmount": 19649.56,
+    "shareOfPendingAmount": 0.44934477775698634
+  },
+  "trend": {
+    "ready": true,
+    "windowSize": 50,
+    "currentAlerts": 11,
+    "previousAlerts": 10,
+    "currentRate": 0.22,
+    "previousRate": 0.2,
+    "delta": 0.02,
+    "firstRecentIndex": 950
+  }
+}

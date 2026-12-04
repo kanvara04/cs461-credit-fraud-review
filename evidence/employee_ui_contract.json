@@ -1,0 +1,10 @@
+{
+  "html_ids": 99,
+  "validated_js_targets": 99,
+  "unique_ids": true,
+  "employee_page_does_not_present_answer_key_as_live_results": true,
+  "default_1000_preserved": true,
+  "original_demo_sha256": "6b96397d3c52510fd2c8cf4f2ce6d7c9712afc8e5cd1d6dc5dfce0e7b4c498ce",
+  "frozen_model_preprocessing_threshold_and_evidence_hashes": "all match supplied source",
+  "browser_visual_check": "not performed; no supported browser preview is available in this session"
+}

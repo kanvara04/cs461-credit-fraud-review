@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Credit | โต๊ะตรวจสอบธุรกรรม</title>
+  <meta name="description" content="จัดคิวตรวจธุรกรรม ดูสัญญาณที่ควรติดตาม และวางแผนภาระงานของเจ้าหน้าที่">
+  <link rel="stylesheet" href="/static/styles.css?v=3.1">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="Credit Fraud Review"><span class="brand-icon">C</span><span>CREDIT<small>Fraud Review</small></span></a>
+    <p class="nav-label">WORKSPACE</p>
+    <button class="nav-item active" data-tab="dashboard" aria-current="page"><span aria-hidden="true">▦</span> โต๊ะตรวจสอบ</button>
+    <button class="nav-item" data-tab="experiments"><span aria-hidden="true">◫</span> ผลทดสอบโมเดล</button>
+    <div class="sidebar-bottom">CS461 · AI for Business<small>Credit Fraud Detection</small></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><div><span class="breadcrumb">Credit Fraud Review</span><span class="top-divider">/</span><strong id="pageLabel">โต๊ะตรวจสอบ</strong></div><div class="model-pill" id="healthPill"><span class="tiny-dot"></span><span id="healthText">กำลังเชื่อมต่อ</span></div></header>
+    <nav class="mobile-nav" aria-label="หน้าการทำงาน"><button class="active" data-tab="dashboard">โต๊ะตรวจสอบ</button><button data-tab="experiments">ผลทดสอบโมเดล</button></nav>
+    <main>
+      <div id="error" class="error-banner" role="alert" hidden></div>
+      <section id="dashboardPage">
+        <div class="page-heading"><div><p class="eyebrow">FRAUD REVIEW WORKSPACE</p><h1>เห็นสัญญาณ รู้ว่าควรตรวจอะไรต่อ</h1><p class="subtitle">จัดคิวรายการน่าสงสัย พร้อมข้อมูลประกอบการตรวจของพนักงาน</p></div><span class="version-chip">มุมพนักงาน · v3.1</span></div>
+        <details class="panel source-panel" id="sourcePanel" open>
+          <summary><span class="source-icon" aria-hidden="true">▤</span><span><strong id="sourceName">เลือกข้อมูลเพื่อเริ่มทำงาน</strong><small id="sourceHint">รองรับ CSV ไม่เกิน 20 MB และ 10,000 รายการต่อไฟล์</small></span><span class="source-edit">เลือก / เปลี่ยนไฟล์</span></summary>
+          <div class="source-options"><div class="source-actions"><label class="sr-only" for="demoPreset">เลือกชุดสาธิต</label><select id="demoPreset"><option value="natural" selected>ชุดเดิม 1,000 รายการ</option><option value="balanced">ชุดคัดเลือกเพื่อสาธิต 46 รายการ (23 / 23)</option><option value="unlabeled">ชุดไม่มีเฉลย 1,000 รายการ</option></select><button id="demoButton" class="button primary" disabled>โหลดชุดที่เลือก</button><button id="uploadButton" class="button secondary" disabled>อัปโหลด CSV</button><input type="file" id="fileInput" accept=".csv" hidden></div><div class="source-downloads"><a id="downloadDemoLink" href="/api/demo.csv?kind=natural">ดาวน์โหลดชุดที่เลือก</a><a href="/api/template.csv">แม่แบบ CSV</a></div></div>
+        </details>
+        <div id="samplingNotice" class="sampling-notice" hidden></div>
+        <section class="panel replay-panel" aria-label="ควบคุมข้อมูลจำลอง">
+          <div class="replay-overview"><div class="replay-heading"><h2>สตรีมจำลองจาก CSV</h2><span id="replayState" class="state-tag">รอข้อมูล</span></div><p>ประมวลผลและอัปเดต Insight เมื่อแต่ละรายการเข้ามา</p><div class="progress-label"><span><strong id="progressCount">0 / 0</strong> รายการ</span><span id="progressPercent">0%</span></div><div class="progress-track"><div id="progressBar"></div></div></div>
+          <div class="replay-actions"><div class="replay-controls"><button id="playButton" class="button primary" disabled>เริ่มส่งรายการ</button><button id="pauseButton" class="button secondary" disabled>พัก</button><button id="resetButton" class="button quiet" disabled>เริ่มใหม่</button><label class="speed-label" for="speedSelect">ความเร็ว<select id="speedSelect"><option value="200">ช้า</option><option value="100" selected>ปกติ</option><option value="20">เร็ว</option></select></label></div><div class="realtime-footer"><button id="showAllButton" class="text-link" disabled>ประมวลผลทั้งไฟล์</button><span>รายการล่าสุด <strong id="latencyValue">—</strong></span></div></div>
+        </section>
+        <div class="section-heading scope-heading"><p id="scopeText">รอรายการเข้ามา</p><span id="lastUpdate">Insight คำนวณจากรายการที่เข้ามาแล้ว</span></div>
+        <section class="stats-grid" aria-label="ภาระงานปัจจุบัน">
+          <article class="stat-card"><p>รายการรอตรวจ</p><strong id="pendingValue">0</strong><small id="alertsFoot">ยังไม่มีงานในคิว</small></article>
+          <article class="stat-card"><p>ยอดเงินในคิวรอตรวจ</p><strong id="amountStat">0.00</strong><small>หน่วยเงินตามข้อมูลต้นฉบับ</small></article>
+          <article class="stat-card"><p>รายการในรอบที่วางแผน</p><strong id="roundCountStat">0</strong><small id="roundFoot">กำหนดจำนวนงานต่อรอบด้านล่าง</small></article>
+          <article class="stat-card"><p>เวลาตรวจจนจบคิวโดยประมาณ</p><strong id="estimateStat">—</strong><small id="estimateFoot">ตามจำนวนพนักงานและเวลาที่กำหนด</small></article>
+        </section>
+        <div class="section-heading"><div><p class="eyebrow">DECISION INSIGHTS</p><h2 class="section-title">สิ่งที่ควรทำต่อ</h2></div><span class="scope-tag">ใช้ข้อมูลที่พนักงานมี ณ ตอนนี้</span></div>
+        <section class="panel next-action-panel">
+          <div class="next-action"><p class="eyebrow">เริ่มตรวจรายการไหน</p><h2 id="focusTitle">รอรายการที่ควรตรวจสอบ</h2><p id="focusReason">เมื่อมีรายการเข้าเกณฑ์ ระบบจะยกรายการแรกในคิวพร้อมเหตุผลขึ้นมาตรงนี้</p><p id="focusContext" class="muted"></p><div class="action-buttons"><button id="focusButton" class="button primary" disabled>เปิดตรวจรายการนี้</button><button id="roundButton" class="button secondary" disabled>ดูคิวรอบนี้</button></div></div>
+          <div class="top-cases"><div class="list-heading"><h3>5 รายการแรกในคิว</h3><span id="priorityLabel">คะแนนผิดปกติสูงก่อน</span></div><ol id="topCases"></ol><p id="topCasesEmpty" class="muted">ยังไม่มีรายการค้างตรวจ</p></div>
+        </section>
+        <section class="decision-grid" aria-label="Insight สำหรับจัดงาน">
+          <article class="panel decision-card"><p class="card-category">เงินรอตรวจกระจุกที่ไหน</p><h3 id="concentrationTitle">รอข้อมูลยอดเงินในคิว</h3><p id="concentrationDetail">ดูว่ากลุ่มยอดเงินใดรวมเงินที่ต้องตรวจไว้มากที่สุด</p><button id="concentrationButton" class="text-link" disabled>เปิดคิวกลุ่มนี้</button></article>
+          <article class="panel decision-card"><p class="card-category">แจ้งเตือนช่วงล่าสุดเปลี่ยนไปไหม</p><h3 id="trendTitle">รออย่างน้อย 100 รายการ</h3><p id="trendDetail">เปรียบเทียบ 50 รายการล่าสุดกับ 50 รายการก่อนหน้า เพื่อดูภาระงานที่กำลังเข้ามา</p><button id="trendButton" class="text-link" disabled>ดูแจ้งเตือน 50 รายการล่าสุด</button></article>
+          <article class="panel decision-card"><p class="card-category">รอบนี้จะเหลืองานเท่าไร</p><h3 id="workloadTitle">กำหนดแผนการตรวจ</h3><p id="workloadDetail">ปรับจำนวนงานต่อรอบและจำนวนพนักงาน เพื่อประเมินงานที่ยังรออยู่</p><button id="workloadButton" class="text-link" disabled>เปิดคิวรอบนี้</button></article>
+        </section>
+        <section class="panel planning-panel"><div><h2>วางแผนการตรวจรอบนี้</h2><p id="roundCoverage">เวลาตรวจเป็นค่าประมาณจากสมมติฐานที่พนักงานกำหนด</p></div><div class="planning-inputs"><label for="batchSizeInput">รายการต่อรอบ<input id="batchSizeInput" type="number" min="1" max="1000" step="1" value="20"></label><label for="staffInput">พนักงาน (คน)<input id="staffInput" type="number" min="1" max="100" step="1" value="2"></label><label for="minutesInput">นาทีต่อรายการ<input id="minutesInput" type="number" min="0.1" max="120" step="0.5" value="3"></label></div></section>
+        <section class="panel queue-panel" id="queuePanel"><div class="queue-heading"><div><h2>คิวงานตรวจสอบ <span id="queueCount" class="count-badge">0</span></h2><p id="queueScope">0 รายการตามตัวกรอง จาก Alert ทั้งหมด 0 รายการ</p><p id="queueHint">รายการที่เข้าเกณฑ์และยังไม่ได้ทำเครื่องหมายตรวจแล้ว</p></div><div class="queue-actions"><button id="exportRoundButton" class="button primary" disabled>ส่งออกคิวรอบนี้</button><button id="exportButton" class="button secondary" disabled>ส่งออกผลทั้งหมด</button></div></div>
+          <p class="review-state-notice" id="reviewStateNotice">สถานะตรวจเก็บเฉพาะรอบนี้ กรุณาส่งออกผลก่อนรีเฟรชหรือเปลี่ยนชุดข้อมูล</p>
+          <div class="table-toolbar"><div class="segmented" role="group" aria-label="สถานะงาน"><button class="selected" data-view="pending">รอตรวจ</button><button data-view="round">คิวรอบนี้</button><button data-view="alerts">แจ้งเตือนทั้งหมด</button><button data-view="reviewed">ตรวจแล้ว</button><button data-view="all">ทุกรายการ</button></div><label class="sort-field" for="prioritySelect">จัดลำดับ<select id="prioritySelect"><option value="score">คะแนนผิดปกติสูงก่อน</option><option value="amount">ยอดเงินสูงก่อน</option><option value="oldest">รายการที่เข้ามาก่อน</option></select></label></div>
+          <div class="queue-filters"><label for="amountFilter">ยอดเงิน<select id="amountFilter"><option value="all">ทุกช่วงยอดเงิน</option><option value="under50">ต่ำกว่า 50</option><option value="50to200">50 ถึงต่ำกว่า 200</option><option value="200to1000">200 ถึงต่ำกว่า 1,000</option><option value="1000plus">ตั้งแต่ 1,000</option></select></label><label for="scopeFilter">ช่วงรายการ<select id="scopeFilter"><option value="all">ที่เข้ามาแล้วทั้งหมด</option><option value="recent">50 รายการล่าสุด</option></select></label><label class="search-field"><span class="sr-only">ค้นหา TransactionID</span><input id="searchInput" placeholder="ค้นหา TransactionID"></label><button id="clearFilters" class="text-link">ล้างตัวกรอง</button></div>
+          <div class="table-scroll"><table><thead><tr><th>อันดับในคิวทั้งหมด</th><th>Transaction ID</th><th class="numeric">ยอดเงิน</th><th class="numeric">คะแนนเทียบเกณฑ์</th><th>ข้อมูลประกอบการตรวจ</th><th>สถานะงาน</th><th></th></tr></thead><tbody id="transactionsBody"></tbody></table></div>
+          <div id="emptyState" class="empty-state"><strong id="emptyTitle">รอรายการเข้ามา</strong><p id="emptyDescription">เลือกไฟล์แล้วกดเริ่มส่งรายการ</p></div>
+          <div class="table-footer"><span id="paginationLabel">ยังไม่มีรายการ</span><div><button id="previousPage" class="page-button" disabled aria-label="หน้าก่อน">‹</button><span id="pageNumber">1</span><button id="nextPage" class="page-button" disabled aria-label="หน้าถัดไป">›</button></div></div>
+        </section>
+        <div class="section-heading analysis-heading"><div><p class="eyebrow">PATTERNS TO MONITOR</p><h2 class="section-title">รูปแบบที่ควรติดตาม</h2></div></div>
+        <div class="analysis-grid"><section class="panel analysis-panel"><div class="panel-heading"><div><h2>อัตราส่งตรวจในแต่ละช่วงยอดเงิน</h2><p>เทียบภายในกลุ่มเดียวกัน พร้อมจำนวนรายการประกอบ</p></div></div><div id="amountBuckets" class="amount-buckets"></div><p class="panel-note">กดแต่ละกลุ่มเพื่อเปิดคิวรอตรวจของกลุ่มนั้น</p></section><section class="panel analysis-panel"><div class="panel-heading"><div><h2>แนวโน้มงานส่งตรวจ</h2><p>แบ่งตามลำดับเข้ามา กลุ่มละ 50 รายการ</p></div></div><svg id="arrivalChart" viewBox="0 0 500 190" role="img" aria-label="อัตราส่งตรวจตามลำดับธุรกรรม"></svg><p id="trendChartHint" class="panel-note">กราฟอัปเดตเมื่อรายการใหม่เข้ามา</p></section></div>
+        <p class="bottom-note">รายการน่าสงสัยต้องได้รับการตรวจยืนยัน · คะแนนผิดปกติใช้จัดคิวและไม่ใช่เปอร์เซ็นต์โอกาสเกิด Fraud · การทำเครื่องหมายตรวจแล้วบันทึกในแท็บนี้ สามารถส่งออกผลเป็น CSV ได้</p>
+      </section>
+      <section id="experimentsPage" hidden>
+        <div class="page-heading"><div><p class="eyebrow">MODEL EVALUATION</p><h1>ผลทดสอบและข้อจำกัดของโมเดล</h1><p class="subtitle">ผลเทียบเฉลยของไฟล์ที่เปิดอยู่ และหลักฐานจากการทดลองเดิม</p></div><span class="version-chip">AE-SAD / λ10 / Seed 42</span></div>
+        <section class="panel research-panel"><h2>วิธีฝึกและข้อมูลที่ใช้ตอนทำนาย</h2><p id="modelTrainingSummary" class="model-training-summary">เริ่มจาก Autoencoder ที่ฝึกเฉพาะ Normal เป็น Baseline แล้วพัฒนาเป็น AE–SAD ที่ใช้ป้าย Fraud เฉพาะ Train ช่วยฝึก ส่วนตอนทำนายใช้ 127 Features โดยไม่มีป้าย Fraud เป็น Input</p></section>
+        <section class="panel research-panel"><div class="panel-heading"><div><h2>ผลเทียบเฉลยของไฟล์ที่กำลังเปิด</h2><p id="evaluationHint">รอเลือกไฟล์และประมวลผลรายการ</p></div></div><p id="liveEvaluationNote" class="muted">โหลดไฟล์ที่มี isFraud เพื่อเทียบผลกับเฉลยในชุดข้อมูล</p><div id="evaluationPanel" hidden><div class="evaluation-metrics"><span>จับ Fraud ได้ (TP)<b id="tpStat">—</b></span><span>แจ้งปกติผิด (FP)<b id="fpStat">—</b></span><span>พลาด Fraud (FN)<b id="missedValue">—</b></span><span>Recall<b id="recallValue">—</b></span><span>Precision<b id="precisionValue">—</b></span><span>FPR<b id="fprValue">—</b></span></div><p id="liveEvaluationSummary" class="panel-note"></p><div class="table-scroll evaluation-table"><table><thead><tr><th>รายการ</th><th class="numeric">ยอดเงิน</th><th>ผลโมเดล</th><th>เฉลยในข้อมูล</th><th>ผลเทียบเฉลย</th></tr></thead><tbody id="liveOutcomesBody"></tbody></table></div><p class="panel-note">แสดงกรณีพลาด Fraud และแจ้งผิดสูงสุด 20 รายการ เรียงยอดเงิน · ใช้ทบทวนผลย้อนหลัง</p></div><div id="verification" class="verification" hidden></div></section>
+        <div class="research-callout"><strong>เป้าหมายเดิม: Recall ≥80%</strong><p>ผล Test ทั้งชุดได้ 76.61% ยังไม่ถึงเป้าหมาย ต้องพิจารณางานตรวจที่เพิ่มขึ้นและการแจ้งผิดควบคู่กัน</p></div>
+        <div id="testStats" class="stats-grid"></div>
+        <section class="panel research-panel"><div class="panel-heading"><div><h2>ผล Test จากการทดลองเดิม</h2><p id="testDescription">กำลังโหลดหลักฐาน</p></div></div><div id="testConfusion" class="confusion-grid"></div></section>
+        <section class="panel research-panel"><div class="panel-heading"><div><h2>เปรียบเทียบบน Validation ที่ Recall เป้าหมาย 80%</h2><p>รอบ 30 Epoch · Adam · เปรียบเทียบ Seed และวิธีฝึก</p></div></div><div class="table-scroll"><table><thead><tr><th>วิธีฝึก</th><th>Seed</th><th class="numeric">Recall</th><th class="numeric">Precision</th><th class="numeric">แจ้งเตือน / 1,000</th><th class="numeric">AP</th></tr></thead><tbody id="validationBody"></tbody></table></div></section>
+        <details class="panel research-panel"><summary>รายละเอียดคะแนน 40 รายการล่าสุด</summary><svg id="scoreChart" viewBox="0 0 500 150" role="img" aria-label="คะแนนความผิดปกติและเกณฑ์ส่งตรวจ"></svg><p class="panel-note">คะแนน MSE · เกณฑ์ส่งตรวจ <strong id="thresholdLabel">—</strong> · ใช้ 127 Features ตามตัวเตรียมข้อมูลที่บันทึกไว้</p></details>
+        <p class="bottom-note">Threshold กำหนดจาก Validation · Test นี้เคยใช้ตรวจผลในการพัฒนาแล้ว ผลของไฟล์ย่อยและชุดบาลานซ์มีสัดส่วน Fraud ต่างกัน จึงไม่ใช้แทนผล Test ทั้งชุด</p>
+      </section>
+      <footer>CS461 · Credit Fraud Detection<span>Employee Insights v3.1 · CSV Replay</span></footer>
+    </main>
+  </div>
+  <dialog id="detailDialog"><div class="dialog-heading"><div><p class="eyebrow">ตรวจสอบธุรกรรม</p><h2 id="detailId"></h2></div><button id="closeDialog" class="page-button" aria-label="ปิดรายละเอียด">×</button></div><div id="detailContent"></div><p class="review-state-notice dialog-notice">สถานะตรวจเก็บเฉพาะรอบนี้ กรุณาส่งออกผลก่อนรีเฟรชหรือเปลี่ยนชุดข้อมูล</p><button id="reviewButton" class="button primary full-width">ทำเครื่องหมายว่าตรวจแล้ว</button></dialog>
+  <script type="module" src="/static/app.js?v=3.1"></script>
+</body>
+</html>

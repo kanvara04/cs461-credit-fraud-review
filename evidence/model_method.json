@@ -1,0 +1,8 @@
+{
+  "release": "3.1",
+  "training_summary_th": "เริ่มจาก Autoencoder ที่ฝึกเฉพาะ Normal เป็น Baseline แล้วพัฒนาเป็น AE–SAD ที่ใช้ป้าย Fraud เฉพาะ Train ช่วยฝึก ส่วนตอนทำนายใช้ 127 Features โดยไม่มีป้าย Fraud เป็น Input",
+  "stream_description_th": "สตรีมจำลองจาก CSV",
+  "main_demo": "demo_natural_1000.csv",
+  "selected_demo_description_th": "ชุดคัดเลือกเพื่อสาธิต",
+  "review_state_notice_th": "สถานะตรวจเก็บเฉพาะรอบนี้ กรุณาส่งออกผลก่อนรีเฟรชหรือเปลี่ยนชุดข้อมูล"
+}
