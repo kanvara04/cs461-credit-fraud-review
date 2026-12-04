@@ -1,0 +1,10 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+OPEN_WEB.url
+runtime/
+train_transaction.csv
+train_identity.csv
+ieee-fraud-detection.zip
