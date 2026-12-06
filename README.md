@@ -111,13 +111,3 @@ Recall ยังไม่ถึงเป้าหมาย80% และ False Po
 ## API ที่เตรียมไว้
 
 เปิด `/docs` หลังเปิดโปรแกรมเพื่อดูSchema มี `POST /api/predict` รับ `{"transaction": {...127 Features...}}`, `POST /api/datasets` รับCSV และ `GET /api/datasets/{id}/stream` สำหรับSSE ใช้ข้อมูลนำเข้าเดียวกับโมเดล โดย isFraud ใช้เฉพาะประเมินผล
-
-## เอกสารส่ง
-
-- [รายงานฉบับส่ง PDF 5 หน้า](docs/CS461_Final_Report_5p.pdf)
-- [สไลด์ PPTX](docs/CS461_Final_Presentation.pptx)
-- [สไลด์ PDF](docs/CS461_Final_Presentation.pdf)
-- [คู่มือซ้อมเดโม](docs/DEMO_RUNBOOK_TH.md)
-- [วิธีสร้าง GitHub และอัปโหลด](docs/GITHUB_UPLOAD_TH.md)
-
-ใช้ URL ของ GitHub Repository ที่อัปโหลดชุดนี้เป็นลิงก์ Source Code ในระบบส่งงานของรายวิชา ดูขั้นตอนสร้างและอัปโหลดในคู่มือข้างต้น
